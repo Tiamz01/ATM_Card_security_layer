@@ -155,19 +155,17 @@ def train_and_evaluate(
     X_val, y_val = val_df[MODEL_FEATURES], val_df["is_fraud"].to_numpy(dtype=int)
     X_test = test_df[MODEL_FEATURES]
 
-    neg_count = int((y_train == 0).sum())
-    pos_count = int((y_train == 1).sum())
-    # Moderate imbalance weight keeps probabilities well-separated without extreme over-prediction
-    pos_weight = float(min(30.0, max(1.0, np.sqrt(neg_count / max(1, pos_count)))))
-
+    # Use natural class priors + regularization + logloss early stopping for smooth probability calibration
     lgbm = LGBMClassifier(
-        n_estimators=500,
-        learning_rate=0.04,
-        num_leaves=31,
+        n_estimators=400,
+        learning_rate=0.03,
+        num_leaves=23,
+        max_depth=5,
+        min_child_samples=40,
+        reg_lambda=5.0,
         subsample_for_bin=50000,
         colsample_bytree=0.85,
         subsample=0.85,
-        scale_pos_weight=pos_weight,
         random_state=seed,
         n_jobs=-1,
         verbose=-1,
@@ -176,7 +174,7 @@ def train_and_evaluate(
         X_train,
         y_train,
         eval_set=[(X_val, y_val)],
-        eval_metric="average_precision",
+        eval_metric="logloss",
         callbacks=[early_stopping(stopping_rounds=40, verbose=False)],
     )
 
@@ -185,9 +183,9 @@ def train_and_evaluate(
 
     # Tune two-tier Nigerian bank response thresholds on Validation ONLY
     t_challenge = _tune_threshold_for_fpr(y_val, val_prob, max_fpr=0.005, min_threshold=0.08)
-    t_decline = _tune_threshold_for_fpr(y_val, val_prob, max_fpr=0.0005, min_threshold=0.65)
+    t_decline = _tune_threshold_for_fpr(y_val, val_prob, max_fpr=0.0002, min_threshold=0.98)
     if t_decline <= t_challenge:
-        t_decline = min(0.995, t_challenge + 0.25)
+        t_decline = min(0.995, t_challenge + 0.35)
     policy = ThresholdPolicy(t_challenge=t_challenge, t_decline=t_decline)
 
     val_metrics = _evaluate_split(val_df, val_prob, policy)

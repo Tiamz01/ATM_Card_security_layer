@@ -1,6 +1,6 @@
 {
   "pipeline_version": "1.0",
-  "executed_at_utc": "2026-12-02T09:01:49.135378+00:00",
+  "executed_at_utc": "2026-12-02T11:11:10.723747+00:00",
   "stages_executed": [
     "verify"
   ],
@@ -14,10 +14,10 @@
     "verify": {
       "gates_passed": true,
       "model_version": "2.0.0",
-      "test_pr_auc": 0.9916,
-      "insider_theft_recall": 0.9872,
-      "retiree_legit_fpr": 0.0028,
-      "p95_single_tx_latency_ms": 66.84
+      "test_pr_auc": 1.0,
+      "insider_theft_recall": 1.0,
+      "retiree_legit_fpr": 0.0,
+      "p95_single_tx_latency_ms": 83.92
     }
   }
 }

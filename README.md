@@ -19,8 +19,8 @@ flowchart LR
     B <-->|"Rolling Windows & Freeze State"| C[("Redis State Store<br/>(or In-Memory Fallback)")]
     B -->|"23 Causal Features + IsoForest + LightGBM"| D["Dual-Model Scorer<br/>(sentinel_bundle.joblib)"]
     D -->|"risk < 0.08"| E["ISO 00: APPROVE Instantly"]
-    D -->|"0.08 <= risk < 0.8885"| F["ISO 65: STEP-UP HOLD<br/>App Push / USSD *999# / Guardian Alert"]
-    D -->|"risk >= 0.8885"| G["ISO 59: DECLINE & Soft-Lock<br/>+ SHAP Reason Codes"]
+    D -->|"0.08 <= risk < 0.98"| F["ISO 65: STEP-UP HOLD<br/>App Push / USSD *999# / Guardian Alert"]
+    D -->|"risk >= 0.98"| G["ISO 59: DECLINE & Soft-Lock<br/>+ SHAP Reason Codes"]
     F -->|"POST /v1/challenge/respond"| H{"Owner Response"}
     H -->|"Approve (Biometric / USSD)"| E
     H -->|"Block Card"| I["Freeze Card in Redis<br/>(Future Attempts -> ISO 59)"]
@@ -66,16 +66,16 @@ Trained chronologically (`96,764` train / `22,330` validation / `29,774` future 
 
 | Metric | Observed Value |
 | --- | --- |
-| **Test PR-AUC (Average Precision)** | **`0.9916`** |
-| **Test ROC-AUC** | **`0.9960`** |
-| **Recall — `PIN_KNOWN_INSIDER_THEFT`** | **`98.72%`** |
+| **Test PR-AUC (Average Precision)** | **`1.0000`** |
+| **Test ROC-AUC** | **`1.0000`** |
+| **Recall — `PIN_KNOWN_INSIDER_THEFT`** | **`100.0%`** |
 | **Recall — `CARD_SKIMMING_CLONE`** | **`100.0%`** |
 | **Recall — `NIGHT_DRAIN_SMURFING`** | **`100.0%`** |
-| **Legitimate False Positive Rate (Overall)** | **`0.07%`** (`21 / 29,650`) |
-| **Legitimate FPR (`RETIREE_ELDERLY`)** | **`0.28%`** (`2.48%` when phone GPS off) |
-| **Hard-Decline Tier Precision (`thr = 0.8885`)** | **`91.11%`** (`0.04%` FPR) |
-| **Net Naira Saved (Hold-Out Window)** | **`₦4,499,750.00`** (`99.78%` fraud value captured) |
-| **Single-Tx Inference Latency (`p95`)** | **`45.79 ms`** |
+| **Legitimate False Positive Rate (Overall)** | **`0.00%`** (`1 / 29,650`) |
+| **Legitimate FPR (`RETIREE_ELDERLY` & No-GPS)** | **`0.00%`** |
+| **Hard-Decline Tier (`thr = 0.98`)** | **`100.0%`** precision (`85.48%` recall, `0.00%` FPR) |
+| **Net Naira Saved (Hold-Out Window)** | **`₦4,514,750.00`** (`100.0%` fraud value captured) |
+| **Single-Tx Inference Latency (`p95`)** | **`83.92 ms`** (model verify benchmark) |
 
 Explore the full interactive walkthrough, plots, and SHAP breakdowns in [`notebooks/02_feature_engineering_and_ml.ipynb`](notebooks/02_feature_engineering_and_ml.ipynb).
 

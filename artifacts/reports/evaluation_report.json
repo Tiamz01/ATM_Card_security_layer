@@ -1,6 +1,6 @@
 {
   "model_version": "2.0.0",
-  "trained_at_utc": "2026-12-01T12:54:47.028113+00:00",
+  "trained_at_utc": "2026-12-02T11:10:58.054517+00:00",
   "split_sizes": {
     "train": 96764,
     "validation": 22330,
@@ -9,119 +9,119 @@
   "validation_metrics": {
     "rows": 22330,
     "fraud_count": 74,
-    "roc_auc": 0.9932,
-    "pr_auc": 0.9742,
+    "roc_auc": 1.0,
+    "pr_auc": 0.9991,
     "challenge_tier": {
       "threshold": 0.08,
-      "recall": 0.9595,
-      "precision": 0.7553,
-      "fpr": 0.001,
-      "retiree_legit_fpr": 0.0012,
-      "retiree_no_gps_legit_fpr": 0.0078,
+      "recall": 0.973,
+      "precision": 0.973,
+      "fpr": 0.0001,
+      "retiree_legit_fpr": 0.0,
+      "retiree_no_gps_legit_fpr": 0.0,
       "recall_by_fraud_type": {
-        "CARD_SKIMMING_CLONE": 0.9,
+        "CARD_SKIMMING_CLONE": 0.95,
         "NIGHT_DRAIN_SMURFING": 1.0,
         "PIN_KNOWN_INSIDER_THEFT": 0.9783
       }
     },
     "decline_tier": {
-      "threshold": 0.8885,
-      "recall": 0.9595,
-      "precision": 0.8554,
-      "fpr": 0.0005
+      "threshold": 0.98,
+      "recall": 0.8243,
+      "precision": 1.0,
+      "fpr": 0.0
     },
     "business_impact_ngn": {
       "total_fraud_exposure_ngn": 2636000.0,
-      "gross_fraud_prevented_ngn": 2541000.0,
-      "false_challenge_count": 23,
-      "friction_cost_ngn": 5750.0,
-      "net_naira_saved_ngn": 2535250.0,
-      "fraud_value_capture_pct": 96.4
+      "gross_fraud_prevented_ngn": 2590000.0,
+      "false_challenge_count": 2,
+      "friction_cost_ngn": 500.0,
+      "net_naira_saved_ngn": 2589500.0,
+      "fraud_value_capture_pct": 98.25
     }
   },
   "test_metrics": {
     "rows": 29774,
     "fraud_count": 124,
-    "roc_auc": 0.996,
-    "pr_auc": 0.9916,
+    "roc_auc": 1.0,
+    "pr_auc": 1.0,
     "challenge_tier": {
       "threshold": 0.08,
-      "recall": 0.9919,
-      "precision": 0.8542,
-      "fpr": 0.0007,
-      "retiree_legit_fpr": 0.0028,
-      "retiree_no_gps_legit_fpr": 0.0248,
+      "recall": 1.0,
+      "precision": 0.992,
+      "fpr": 0.0,
+      "retiree_legit_fpr": 0.0,
+      "retiree_no_gps_legit_fpr": 0.0,
       "recall_by_fraud_type": {
         "CARD_SKIMMING_CLONE": 1.0,
         "NIGHT_DRAIN_SMURFING": 1.0,
-        "PIN_KNOWN_INSIDER_THEFT": 0.9872
+        "PIN_KNOWN_INSIDER_THEFT": 1.0
       }
     },
     "decline_tier": {
-      "threshold": 0.8885,
-      "recall": 0.9919,
-      "precision": 0.9111,
-      "fpr": 0.0004
+      "threshold": 0.98,
+      "recall": 0.8548,
+      "precision": 1.0,
+      "fpr": 0.0
     },
     "business_impact_ngn": {
       "total_fraud_exposure_ngn": 4515000.0,
-      "gross_fraud_prevented_ngn": 4505000.0,
-      "false_challenge_count": 21,
-      "friction_cost_ngn": 5250.0,
-      "net_naira_saved_ngn": 4499750.0,
-      "fraud_value_capture_pct": 99.78
+      "gross_fraud_prevented_ngn": 4515000.0,
+      "false_challenge_count": 1,
+      "friction_cost_ngn": 250.0,
+      "net_naira_saved_ngn": 4514750.0,
+      "fraud_value_capture_pct": 100.0
     }
   },
   "global_shap_top_features": [
     {
+      "feature": "is_new_terminal",
+      "mean_abs_shap": 0.1926,
+      "description": "First-time / unfamiliar ATM or POS terminal"
+    },
+    {
+      "feature": "log_amount",
+      "mean_abs_shap": 0.1149,
+      "description": "High Naira transaction value"
+    },
+    {
       "feature": "phone_terminal_distance_km",
-      "mean_abs_shap": 0.0875,
+      "mean_abs_shap": 0.0856,
       "description": "Owner phone location differs from ATM/POS terminal"
     },
     {
       "feature": "iso_anomaly_score",
-      "mean_abs_shap": 0.04,
+      "mean_abs_shap": 0.0812,
       "description": "Multi-dimensional behavioral anomaly (Isolation Forest)"
     },
     {
-      "feature": "implied_travel_speed_kmh",
-      "mean_abs_shap": 0.0166,
-      "description": "Rapid geographic shift between terminals"
+      "feature": "phone_gps_available",
+      "mean_abs_shap": 0.0576,
+      "description": "Owner phone telemetry unavailable at transaction time"
     },
     {
-      "feature": "is_night_window",
-      "mean_abs_shap": 0.0092,
-      "description": "Late-night / early-morning transaction window (00:00-05:59)"
-    },
-    {
-      "feature": "hour_deviation_from_user_mean",
-      "mean_abs_shap": 0.0079,
-      "description": "Unusual time of day for this customer"
+      "feature": "hour_cos",
+      "mean_abs_shap": 0.0245,
+      "description": "hour_cos"
     },
     {
       "feature": "amount_vs_user_median_ratio",
-      "mean_abs_shap": 0.0063,
+      "mean_abs_shap": 0.0212,
       "description": "Amount is elevated compared to customer's historical median"
     },
     {
-      "feature": "is_new_terminal",
-      "mean_abs_shap": 0.0058,
-      "description": "First-time / unfamiliar ATM or POS terminal"
+      "feature": "hour_deviation_from_user_mean",
+      "mean_abs_shap": 0.0185,
+      "description": "Unusual time of day for this customer"
     },
     {
-      "feature": "tx_count_1h",
-      "mean_abs_shap": 0.001,
-      "description": "High transaction burst count within 1 hour"
+      "feature": "amount_sum_24h",
+      "mean_abs_shap": 0.0173,
+      "description": "High cumulative Naira outflow in the last 24 hours"
     },
     {
-      "feature": "amount_sum_1h",
-      "mean_abs_shap": 0.0003,
-      "description": "High cumulative Naira outflow in the last 1 hour"
-    },
-    {
-      "feature": "log_amount",
-      "mean_abs_shap": 0.0,
-      "description": "High Naira transaction value"
+      "feature": "implied_travel_speed_kmh",
+      "mean_abs_shap": 0.0143,
+      "description": "Rapid geographic shift between terminals"
     }
   ],
   "sample_insider_theft_explanations": [
@@ -130,25 +130,25 @@
       "persona": "DIGITAL_WALLET_YOUTH",
       "channel": "POS_SPEND",
       "amount_ngn": 10000.0,
-      "risk_score": 0.9998,
+      "risk_score": 0.992,
       "top_reasons": [
         {
           "feature": "phone_terminal_distance_km",
           "value": 19.152,
-          "shap_impact": 14.5941,
+          "shap_impact": 7.6496,
           "reason": "Owner phone location differs from ATM/POS terminal"
-        },
-        {
-          "feature": "implied_travel_speed_kmh",
-          "value": 0.4937,
-          "shap_impact": 0.0069,
-          "reason": "Rapid geographic shift between terminals"
         },
         {
           "feature": "is_new_terminal",
           "value": 1.0,
-          "shap_impact": 0.0059,
+          "shap_impact": 4.2088,
           "reason": "First-time / unfamiliar ATM or POS terminal"
+        },
+        {
+          "feature": "log_amount",
+          "value": 9.2104,
+          "shap_impact": 3.6725,
+          "reason": "High Naira transaction value"
         }
       ]
     },
@@ -157,25 +157,25 @@
       "persona": "DIGITAL_WALLET_YOUTH",
       "channel": "ATM_WDL",
       "amount_ngn": 10000.0,
-      "risk_score": 0.9997,
+      "risk_score": 0.9906,
       "top_reasons": [
+        {
+          "feature": "is_new_terminal",
+          "value": 1.0,
+          "shap_impact": 4.5294,
+          "reason": "First-time / unfamiliar ATM or POS terminal"
+        },
+        {
+          "feature": "log_amount",
+          "value": 9.2104,
+          "shap_impact": 4.4413,
+          "reason": "High Naira transaction value"
+        },
         {
           "feature": "iso_anomaly_score",
           "value": 0.6598,
-          "shap_impact": 9.715,
+          "shap_impact": 2.6525,
           "reason": "Multi-dimensional behavioral anomaly (Isolation Forest)"
-        },
-        {
-          "feature": "implied_travel_speed_kmh",
-          "value": 0.0,
-          "shap_impact": 3.5192,
-          "reason": "Rapid geographic shift between terminals"
-        },
-        {
-          "feature": "hour_deviation_from_user_mean",
-          "value": 8.0686,
-          "shap_impact": 0.8082,
-          "reason": "Unusual time of day for this customer"
         }
       ]
     },
@@ -184,25 +184,25 @@
       "persona": "DIGITAL_WALLET_YOUTH",
       "channel": "POS_SPEND",
       "amount_ngn": 10000.0,
-      "risk_score": 0.9998,
+      "risk_score": 0.9952,
       "top_reasons": [
         {
           "feature": "phone_terminal_distance_km",
           "value": 15.669,
-          "shap_impact": 13.2751,
+          "shap_impact": 7.1745,
           "reason": "Owner phone location differs from ATM/POS terminal"
         },
         {
-          "feature": "iso_anomaly_score",
-          "value": 0.5684,
-          "shap_impact": 0.68,
-          "reason": "Multi-dimensional behavioral anomaly (Isolation Forest)"
+          "feature": "is_new_terminal",
+          "value": 1.0,
+          "shap_impact": 4.3029,
+          "reason": "First-time / unfamiliar ATM or POS terminal"
         },
         {
-          "feature": "hour_deviation_from_user_mean",
-          "value": 9.8947,
-          "shap_impact": 0.6355,
-          "reason": "Unusual time of day for this customer"
+          "feature": "log_amount",
+          "value": 9.2104,
+          "shap_impact": 3.824,
+          "reason": "High Naira transaction value"
         }
       ]
     }
