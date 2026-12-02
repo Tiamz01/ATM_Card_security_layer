@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sentinel-pin"
+version = "0.1.0"
+description = "Behavioral fraud detection and step-up authorization engine for Nigerian banking."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "pdfplumber>=0.11.0",
+    "pandas>=2.2.0",
+    "numpy>=1.26.0",
+    "scikit-learn>=1.5.0",
+    "lightgbm>=4.3.0",
+    "shap>=0.45.0",
+    "joblib>=1.4.0",
+]
+
+[project.scripts]
+sentinelpin-pipeline = "src.pipeline.runner:main"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

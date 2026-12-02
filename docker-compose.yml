@@ -1,0 +1,52 @@
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379/0
+      SENTINEL_MODEL_BUNDLE_PATH: /app/artifacts/models/sentinel_bundle.joblib
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - ./artifacts:/app/artifacts
+
+  pipeline:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SENTINEL_STAGE: ${SENTINEL_STAGE:-all}
+      SENTINEL_CUSTOMERS: ${SENTINEL_CUSTOMERS:-1200}
+      SENTINEL_DAYS: ${SENTINEL_DAYS:-90}
+      SENTINEL_FRAUD_RATE: ${SENTINEL_FRAUD_RATE:-0.14}
+      SENTINEL_SEED: ${SENTINEL_SEED:-42}
+      SENTINEL_SKIP_PDF_IF_MISSING: "true"
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts
+      # Optional local-only mount when recalibrating from raw PDFs:
+      # - ./bank_stat:/app/bank_stat:ro
+
+  verify:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    environment:
+      SENTINEL_STAGE: verify
+    volumes:
+      - ./data:/app/data
+      - ./artifacts:/app/artifacts

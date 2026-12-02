@@ -1,0 +1,13 @@
+{
+  "bank_stat_dir": "bank_stat",
+  "profile_path": "data/profiles/calibration_profile.json",
+  "synthetic_path": "data/synthetic/nigerian_transactions.csv",
+  "manifest_path": "data/pipeline_manifest.json",
+  "model_bundle_path": "artifacts/models/sentinel_bundle.joblib",
+  "report_path": "artifacts/reports/evaluation_report.json",
+  "customers": 1200,
+  "days": 90,
+  "fraud_rate": 0.14,
+  "seed": 42,
+  "skip_pdf_if_missing": true
+}

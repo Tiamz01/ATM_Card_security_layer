@@ -1,0 +1,53 @@
+name: SentinelPIN CI & Cloud Container Build
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  test-and-pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements-pipeline.txt -r requirements-api.txt pytest httpx
+
+      - name: Run unit, ML, pipeline, and FastAPI gateway tests
+        run: pytest -v
+
+      - name: Run end-to-end cloud pipeline smoke check
+        env:
+          SENTINEL_STAGE: all
+          SENTINEL_CUSTOMERS: "150"
+          SENTINEL_DAYS: "65"
+          SENTINEL_FRAUD_RATE: "0.22"
+          SENTINEL_SEED: "42"
+        run: python -m src.pipeline.runner
+
+  docker-build:
+    needs: test-and-pipeline
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build pipeline and API container images
+        run: |
+          docker build -t sentinelpin-pipeline:ci -f Dockerfile .
+          docker build -t sentinelpin-api:ci -f Dockerfile.api .
+
+      - name: Verify pipeline container runs cleanly
+        run: |
+          docker run --rm \
+            -e SENTINEL_STAGE=all \
+            -e SENTINEL_CUSTOMERS=120 \
+            -e SENTINEL_DAYS=65 \
+            -e SENTINEL_FRAUD_RATE=0.25 \
+            sentinelpin-pipeline:ci

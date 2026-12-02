@@ -1,0 +1,19 @@
+# Phase 1: Statement Calibration & Synthetic Data Generator
+pdfplumber>=0.11.0
+pandas>=2.2.0
+numpy>=1.26.0
+scipy>=1.13.0
+
+# Phase 2: Machine Learning & Explainability
+scikit-learn>=1.5.0
+lightgbm>=4.3.0
+shap>=0.45.0
+
+# Phase 3 & 4: Real-Time Scoring API & Interactive Demo
+fastapi>=0.111.0
+uvicorn[standard]>=0.30.0
+redis>=5.0.0
+pydantic>=2.7.0
+streamlit>=1.35.0
+plotly>=5.22.0
+requests>=2.32.0

@@ -1,0 +1,13 @@
+# Never include raw bank statements or local virtualenvs in cloud images
+bank_stat/
+*.pdf
+.venv/
+venv/
+.git/
+.gitignore
+__pycache__/
+*.pyc
+.pytest_cache/
+data/synthetic/
+data/smoke_test/
+notebooks/

@@ -1,0 +1,21 @@
+# Sensitive raw bank statements (NEVER commit!)
+bank_stat/
+*.pdf
+*.csv
+*.xlsx
+
+# Generated local large datasets & smoke test outputs (regenerate via pipeline)
+data/synthetic/
+data/smoke_test/
+
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment & logs
+*.log
+.env

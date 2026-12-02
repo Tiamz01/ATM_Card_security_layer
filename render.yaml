@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: sentinelpin-auth-gateway
+    runtime: docker
+    dockerfilePath: ./Dockerfile.api
+    plan: starter
+    healthCheckPath: /health
+    envVars:
+      - key: SENTINEL_MODEL_BUNDLE_PATH
+        value: /app/artifacts/models/sentinel_bundle.joblib
+      # Optional: link a managed Redis URL for distributed multi-worker state
+      - key: REDIS_URL
+        value: ""
+
+  - type: worker
+    name: sentinelpin-ml-pipeline
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    plan: starter
+    envVars:
+      - key: SENTINEL_STAGE
+        value: all
+      - key: SENTINEL_CUSTOMERS
+        value: "1200"
+      - key: SENTINEL_DAYS
+        value: "90"
+      - key: SENTINEL_FRAUD_RATE
+        value: "0.14"
+      - key: SENTINEL_SEED
+        value: "42"
+      - key: SENTINEL_SKIP_PDF_IF_MISSING
+        value: "true"
