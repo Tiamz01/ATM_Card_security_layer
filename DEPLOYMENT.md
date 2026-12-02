@@ -3,6 +3,7 @@
 SentinelPIN is structured as a **12-factor containerized system** with two independent runtime images so you can deploy the real-time authorization API separately from batch training/verification jobs:
 
 - **`Dockerfile.api` (`sentinelpin-auth-gateway`):** Lightweight FastAPI + LightGBM + IsolationForest + SHAP inference server with automatic Redis / in-memory state store selection.
+- **`Dockerfile.dashboard` (`sentinelpin-demo-dashboard`):** Interactive 3-panel Streamlit demo (connects to FastAPI via `SENTINEL_API_URL`, or falls back to embedded scoring).
 - **`Dockerfile` (`sentinelpin-ml-pipeline`):** Batch calibration, synthetic data generation, dual-model training, and automated model quality-gate verification (`--stage verify`).
 
 ---
@@ -22,8 +23,8 @@ Raw bank statement PDFs must **never** leave your local machine:
 Runs real **Redis 7**, the **FastAPI Gateway** on port `8000`, and supports running the **ML Pipeline** or **Quality Gate (`verify`)**:
 
 ```bash
-# Start Redis + Real-Time FastAPI Authorization Gateway
-docker compose up --build api redis
+# Start Redis + Real-Time FastAPI Authorization Gateway + Streamlit Dashboard
+docker compose up --build redis api dashboard
 
 # Run the full ML training + verification pipeline in container
 docker compose run --rm pipeline
@@ -76,6 +77,11 @@ gcloud run jobs create sentinelpin-train \
   --set-env-vars SENTINEL_STAGE=all,SENTINEL_CUSTOMERS=1200,SENTINEL_DAYS=90,SENTINEL_SEED=42
 gcloud run jobs execute sentinelpin-train
 ```
+
+### Deploy the Interactive Demo Free on Streamlit Community Cloud
+1. Go to [share.streamlit.io](https://share.streamlit.io) and connect `Tiamz01/ATM_Card_security_layer`.
+2. Set **Main file path** to `src/dashboard/app.py`.
+3. Streamlit installs `requirements.txt` automatically (and because `SENTINEL_API_URL` isn't reachable externally, the dashboard seamlessly activates **Embedded Scorer** mode using `artifacts/models/sentinel_bundle.joblib`).
 
 ### Deploy to Railway
 1. Connect your GitHub repository in Railway.

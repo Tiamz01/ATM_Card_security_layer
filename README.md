@@ -120,6 +120,16 @@ Interactive Swagger docs are served at `http://localhost:8000/docs`.
 
 ---
 
+### Phase 4: Interactive Demo Dashboard (`src/dashboard/app.py`)
+
+Run the 3-panel recruiter-ready web demo (ATM/POS Simulator + Owner Phone Push/USSD `*999#` + Fraud Analyst SHAP Console):
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run src/dashboard/app.py
+```
+- Connects automatically to FastAPI (`SENTINEL_API_URL`, default `http://localhost:8000`) when running, or falls back seamlessly to the embedded `RealTimeFraudScorer` for zero-backend deployments (such as **Streamlit Community Cloud**).
+
+---
+
 ## Project Structure
 
 ```text

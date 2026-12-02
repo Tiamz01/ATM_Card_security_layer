@@ -19,7 +19,7 @@ jobs:
       - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements-pipeline.txt -r requirements-api.txt pytest httpx
+          pip install -r requirements-pipeline.txt -r requirements-api.txt -r requirements-dashboard.txt pytest httpx
 
       - name: Run unit, ML, pipeline, and FastAPI gateway tests
         run: pytest -v
@@ -38,10 +38,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Build pipeline and API container images
+      - name: Build pipeline, API, and dashboard container images
         run: |
           docker build -t sentinelpin-pipeline:ci -f Dockerfile .
           docker build -t sentinelpin-api:ci -f Dockerfile.api .
+          docker build -t sentinelpin-dashboard:ci -f Dockerfile.dashboard .
 
       - name: Verify pipeline container runs cleanly
         run: |

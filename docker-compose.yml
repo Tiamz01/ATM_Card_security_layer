@@ -24,6 +24,19 @@ services:
     volumes:
       - ./artifacts:/app/artifacts
 
+  dashboard:
+    build:
+      context: .
+      dockerfile: Dockerfile.dashboard
+    ports:
+      - "8501:8501"
+    environment:
+      SENTINEL_API_URL: http://api:8000
+    depends_on:
+      - api
+    volumes:
+      - ./artifacts:/app/artifacts
+
   pipeline:
     build:
       context: .

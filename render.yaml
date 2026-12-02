@@ -12,6 +12,15 @@ services:
       - key: REDIS_URL
         value: ""
 
+  - type: web
+    name: sentinelpin-demo-dashboard
+    runtime: docker
+    dockerfilePath: ./Dockerfile.dashboard
+    plan: starter
+    envVars:
+      - key: SENTINEL_API_URL
+        value: ""
+
   - type: worker
     name: sentinelpin-ml-pipeline
     runtime: docker
